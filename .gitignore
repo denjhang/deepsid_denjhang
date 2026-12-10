@@ -1,0 +1,18 @@
+# 曲库：694 MB / 129,833 个 .sid 与 .mus 文件，不进版本库。
+# 用 setup_local.py 或 README 里的步骤自己解压到 ./music/。
+music/
+sid/
+
+# 由 data/DeepSID_Database.zip 转换出来的 SQLite，25 秒即可重建：
+#   python -I sql2sqlite.py data/DeepSID_Database.zip data/deepsid.db
+data/deepsid.db
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
