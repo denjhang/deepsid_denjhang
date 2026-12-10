@@ -109,11 +109,29 @@ sql2sqlite.py           MySQL dump → SQLite（手写转义解析，不用正�
 localserve.py           服务本体（接口逻辑按 php/music.php 复刻）
 composer_page.py        作曲家资料页（对应 php/composer.php）
 fetch_*.py              三个线上补抓脚本
+crawl/                  爬虫与下载（common.py + crawl_* / dl / merge / verify）
+music/                  曲库（不进 git）
 ```
 
 音乐文件放 `music/`（155 顶层 / 3,887 目录 / **129,852 文件 / 946 MB**）。
 **曲库不进 git**（见 `.gitignore`），需要自己解压；`localserve.py` 会依次找
 `./music`（本仓库唯一位置，曲库已从 spfm_sid6581 整体剪过来）。
+
+## 爬虫与下载
+
+`crawl/` 目录负责把曲库和前端静态站抓到本地，用 `common.py` 共享接口调用
+（必须带 `X-Requested-With`、`folder` 必须带前导 `/`、串行 + 退避重试）。
+完整跑法与踩坑说明见 [crawl/README.md](crawl/README.md)。
+
+最小可用流程：
+```bash
+cd crawl
+python -I crawl_final.py                    # 整棵目录树
+python -I merge_build.py .cache/tree.json -- ../music
+python -I dl.py .cache/tree.json --run --proxy http://127.0.0.1:7890
+python -I fill_virtual.py .cache/tree.json --root ../music
+python -I verify_mirror.py .cache/tree.json
+```
 
 ## 复刻的上游细节（挖掉哪条都会「能跑但不一样」）
 

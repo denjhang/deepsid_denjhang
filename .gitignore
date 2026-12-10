@@ -16,3 +16,6 @@ __pycache__/
 .idea/
 Thumbs.db
 desktop.ini
+
+# 爬虫中间产物（tree.json / manifest / aria2c 任务表 / 校验报告）
+crawl/.cache/
