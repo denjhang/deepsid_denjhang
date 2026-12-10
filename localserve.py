@@ -1123,6 +1123,7 @@ def find_music():
     曲库（694 MB、129,833 个文件）不进 git，见 .gitignore。"""
     here = [
         os.path.join(HERE, "music"),
+        os.path.join(HERE, "..", "spfm_sid6581", "sid", "deepsid"),  # 旧工作区的曲库
         os.path.join(HERE, "..", "..", "sid", "deepsid"),
         os.path.join(HERE, "..", "sid", "deepsid"),
     ]
