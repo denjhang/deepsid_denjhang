@@ -111,9 +111,9 @@ composer_page.py        作曲家资料页（对应 php/composer.php）
 fetch_*.py              三个线上补抓脚本
 ```
 
-音乐文件放 `music/`（155 顶层 / 3,887 目录 / 129,833 文件 / 694 MB）。
+音乐文件放 `music/`（155 顶层 / 3,887 目录 / **129,852 文件 / 946 MB**）。
 **曲库不进 git**（见 `.gitignore`），需要自己解压；`localserve.py` 会依次找
-`./music` → 旧的 `../../sid/deepsid` 布局。
+`./music`（本仓库唯一位置，曲库已从 spfm_sid6581 整体剪过来）。
 
 ## 复刻的上游细节（挖掉哪条都会「能跑但不一样」）
 

@@ -1118,14 +1118,11 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def find_music():
-    """音乐根目录：优先本仓库的 music/，其次兼容之前的 spfm 工作区布局。
+    """音乐根目录 = 本仓库的 ./music。
 
-    曲库（694 MB、129,833 个文件）不进 git，见 .gitignore。"""
+    曲库（946 MB、129,852 个文件）不进 git，见 .gitignore。"""
     here = [
         os.path.join(HERE, "music"),
-        os.path.join(HERE, "..", "spfm_sid6581", "sid", "deepsid"),  # 旧工作区的曲库
-        os.path.join(HERE, "..", "..", "sid", "deepsid"),
-        os.path.join(HERE, "..", "sid", "deepsid"),
     ]
     for p in here:
         p = os.path.abspath(p)
